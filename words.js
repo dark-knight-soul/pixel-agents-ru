@@ -199,6 +199,7 @@ window.pixelRuWords = {
   'Town': 'Город', 'Route': 'Дорога', 'Lab': 'Лаборатория', 'Night': 'Ночь', 'Orbit': 'Орбита', 'Rain': 'Дождь', 'Dawn': 'Рассвет', 'Arcade': 'Аркада',
 
   // Найдено на живых экранах
+  'Walk': 'Идёт', 'Type': 'Печатает', 'Read': 'Читает', 'Down': 'К нам', 'Up': 'От нас', 'down': 'к нам', 'up': 'от нас', 'right': 'вправо', 'left': 'влево', 'seated': 'сидит', 'Seated': 'Сидит', 'Chest': 'Грудь',
   'Mood and song code': 'Настроение и код мелодии', 'Music Player': 'Проигрыватель', 'Add': 'Добавить', 'The tutorial runs on the Pixel Agents Office MCP: turn it on in Settings first.': 'Обучению нужен Pixel Office MCP: сначала включите его в настройках.',
   'More: Export Layout, Import Layout': 'Ещё: сохранить в файл, загрузить из файла', 'Map a folder…': 'Привязать папку…',
   'Desks': 'Столы', 'Chairs': 'Стулья', 'Tech': 'Техника', 'Decor': 'Декор', 'Wall': 'На стену', 'Misc': 'Разное', 'Storage': 'Хранение', 'Electronics': 'Техника',
@@ -214,6 +215,7 @@ window.pixelRuPatterns = [
   [/^So your agents move in real time, Pixel Agents adds hooks for (\d+) Claude Code events to (\S+) \(your existing settings are kept, with a one-time backup in (.+?)\)\. The events, .*Settings → Instant Detection \(Hooks\)\.$/, m => `Чтобы персонажи двигались сразу, Pixel Agents добавляет хуки для ${m[1]} событий Claude Code в ${m[2]} (ваши настройки сохраняются, один раз делается копия в ${m[3]}). События вместе с названиями и данными инструментов идут только на сервер Pixel Agents на этом компьютере (127.0.0.1), если вы не запустили его с --host. Убрать можно в любой момент: Настройки → Мгновенная реакция (хуки).`],
   [/^Your (.+) plan's usage left, top-left of the office\. Read through your status line\.$/, m => `Сколько осталось от лимита ${m[1]}, слева вверху. Берётся из строки состояния Claude Code.`],
   [/^Reading (.+)$/, m => `Читает ${m[1]}`], [/^Editing (.+)$/, m => `Правит ${m[1]}`], [/^Writing (.+)$/, m => `Пишет ${m[1]}`], [/^Running: (.+)$/, m => `Выполняет: ${m[1]}`], [/^Using (.+)$/, m => `Использует ${m[1]}`], [/^Subtask: ?(.*)$/, m => `Подзадача: ${m[1]}`],
+  [/^Chest: (.+)$/, (m, tr) => `Грудь: ${tr(m[1]).toLowerCase()}`], [/^(walk|type|read)(\d)$/, m => `${{ walk: 'шаг', type: 'печать', read: 'чтение' }[m[1]]} ${m[2]}`],
   [/^Agent (\d+)$/, m => `Агент ${m[1]}`], [/^[Cc]haracter (\d+)$/, m => `персонаж ${m[1]}`], [/^Pet (\d+)$/, m => `Питомец ${m[1]}`], [/^Floor (\d+)$/, m => `Пол ${m[1]}`], [/^Wall (\d+)$/, m => `Стена ${m[1]}`], [/^Carpet (\d+)$/, m => `Ковёр ${m[1]}`], [/^Version (.+)$/, m => `Версия ${m[1]}`],
   [/^(\d+)% context left(?: \((\d+)k of (\d+)k tokens used\))?$/, m => `Осталось ${m[1]} % контекста` + (m[2] ? ` (занято ${m[2]} из ${m[3]} тыс. токенов)` : '')],
   [/^worktree (.+)$/i, m => `рабочая копия ${m[1]}`], [/^New worktree in (.+)$/, m => `Новая рабочая копия в ${m[1]}`], [/^Shell in (.+)$/, m => `Терминал в ${m[1]}`],
@@ -230,6 +232,7 @@ window.pixelRuPatterns = [
 // Только для всплывающих подсказок. В обычном тексте такие шаблоны задели бы
 // названия ваших разговоров: «Add login page» — это не кнопка.
 window.pixelRuHints = [
+  [/^Skin (.+)$/, (m, tr) => `Кожа: ${tr(m[1]).toLowerCase()}`],
   [/^Launch as (.+) in (.+)$/, m => `Запустить в образе «${m[1]}» в ${m[2]}`],
   [/^Launch as (.+)$/, m => `Запустить в образе «${m[1]}»`],
   [/^Edit (.+)$/, (m, tr) => `Изменить: ${tr(m[1])}`],
