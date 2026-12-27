@@ -20,4 +20,8 @@ node patch.mjs --remove   # вернуть английский
 
 Не переводятся: терминал, ваши названия разговоров, названия мелодий, список изменений версий. Агенты отвечают на том языке, на котором вы с ними говорите.
 
-Перевод неофициальный. Pixel Agents — © Pablo De Lucca и авторы, лицензия MIT.
+Перевод неофициальный, лицензия [MIT](LICENSE). Pixel Agents — © Pablo De Lucca и авторы, тоже MIT.
+
+## English
+
+Unofficial Russian translation for Pixel Agents 1.7.0. Run `node patch.mjs` after installing `pixel-agents`; `node patch.mjs --remove` restores English. It adds one line to the app's start page and swaps texts in the browser, nothing else is modified.
